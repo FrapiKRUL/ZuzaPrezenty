@@ -1,0 +1,100 @@
+
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#145b3b">
+  <meta name="description" content="Rodzinna lista prezentów Świętego Mikołaja.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <title>Lista Świętego Mikołaja</title>
+</head>
+<body>
+  <main class="app">
+
+    <header class="top">
+      <div class="logo" aria-hidden="true">🎅🏻</div>
+
+      <div class="heading">
+        <span>ŚWIĄTECZNA LISTA ŻYCZEŃ</span>
+        <h1>Lista Świętego Mikołaja</h1>
+        <p>Wszystkie świąteczne marzenia w jednym miejscu 🎄</p>
+      </div>
+
+      <div id="connection" class="connection">Łączenie…</div>
+    </header>
+
+    <section id="mainPanel">
+
+      <nav id="personTabs" class="tabs" aria-label="Wybierz osobę">
+        <button class="tab active" data-person="Tata" type="button">🎄 Tata</button>
+        <button class="tab" data-person="Mama" type="button">🎄 Mama</button>
+        <button class="tab" data-person="Kacper" type="button">🎄 Kacper</button>
+        <button class="tab" data-person="Piotr" type="button">🎄 Piotr</button>
+        <button class="tab" data-person="Zuza" type="button">🎄 Zuza</button>
+        <button class="tab" data-person="Mikusa" type="button">🎄 Mikusa</button>
+        <button class="tab" data-person="Kuba" type="button">🎄 Kuba</button>
+        <button class="tab" data-person="Mateusz" type="button">🎄 Mateusz</button>
+        <button class="tab" data-person="Miłosz" type="button">🎄 Miłosz</button>
+        <button class="tab" data-person="Gustaw" type="button">🎄 Gustaw</button>
+      </nav>
+
+      <nav class="bought-navigation" aria-label="Kupione prezenty">
+        <button id="boughtTab" class="bought-tab" data-person="Kupione" type="button">
+          🎁 Kupione
+          <span id="boughtCount">0</span>
+        </button>
+      </nav>
+
+      <section class="card list-card">
+
+        <div class="list-heading">
+          <div>
+            <span class="eyebrow">ŚWIĄTECZNA LISTA</span>
+            <h2 id="listTitle">Lista Taty</h2>
+            <p id="listSubtitle">Prezenty, które Tata chciałby otrzymać</p>
+          </div>
+
+          <span id="giftCount" class="gift-count">0 prezentów</span>
+        </div>
+
+        <form id="addForm" class="add-form">
+          <label for="giftInput">🎁 Co chciałbyś dostać?</label>
+
+          <div class="add-row">
+            <input
+              id="giftInput"
+              maxlength="120"
+              placeholder="Napisz, np. książkę, grę, zestaw LEGO…"
+              autocomplete="off"
+              required
+            >
+            <button type="submit">＋ Dodaj</button>
+          </div>
+        </form>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+
+        <ul id="gifts" class="products"></ul>
+
+        <div id="empty" class="empty">
+          <div class="empty-icon">🎁</div>
+          <strong>Tu jest na razie pusto!</strong>
+          <span>Dodaj pierwszy pomysł na prezent.</span>
+        </div>
+
+      </section>
+
+      <p class="footnote">🎄 Magia świąt zaczyna się od listy! ✨</p>
+
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

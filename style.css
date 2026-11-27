@@ -1,0 +1,576 @@
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #20352a;
+  background: #fffaf0;
+  font-synthesis: none;
+  --green: #145b3b;
+  --green-light: #e8efe5;
+  --red: #bd3030;
+  --gold: #f5c45e;
+  --cream: #fffaf0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 0 15px 35px;
+  background:
+    radial-gradient(ellipse at 10% 10%, #ffffff 0, transparent 35%),
+    linear-gradient(150deg, #f3f7ed, #fffaf0 55%, #f5f0e5);
+}
+
+.app {
+  width: min(1050px, 100%);
+  margin: 0 auto;
+}
+
+/* Nagłówek świąteczny */
+
+.top {
+  position: relative;
+  min-height: 225px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 15px;
+  padding: 35px 100px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  border-radius: 0 0 28px 28px;
+  background:
+    radial-gradient(circle at 15% 25%, #ffffff 0 2px, transparent 3px),
+    radial-gradient(circle at 85% 20%, #ffffff 0 3px, transparent 4px),
+    linear-gradient(120deg, #e5f0e3, #fff8e9 55%, #e8f1e5);
+}
+
+.logo {
+  position: absolute;
+  left: 3%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 105px;
+  height: 105px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  font-size: 75px;
+}
+
+.heading {
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.heading span {
+  font-size: 13px;
+  letter-spacing: .18em;
+  font-weight: 850;
+  color: #718b76;
+}
+
+.heading h1 {
+  font-size: clamp(29px, 5vw, 55px);
+  letter-spacing: -.045em;
+  line-height: 1.08;
+  margin: 8px 0;
+  color: #103f2c;
+}
+
+.heading p {
+  margin: 0;
+  color: #718174;
+  font-size: 14px;
+}
+
+.connection {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  border-radius: 30px;
+  background: #e8ede7;
+  color: #627064;
+  font-size: 11px;
+  padding: 9px 13px;
+  white-space: nowrap;
+}
+
+.connection.online {
+  background: #e2f2e6;
+  color: #28613c;
+}
+
+/* Karty */
+
+.card {
+  background: rgba(255,255,255,.94);
+  border: 1px solid #eae8df;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 9px 28px #263b2410;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 25px;
+  margin: 0 0 5px;
+  letter-spacing: -.025em;
+  color: #173e2b;
+}
+
+p {
+  color: #69746a;
+  line-height: 1.5;
+  margin: 0 0 15px;
+}
+
+/* Zakładki osób */
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+  margin: 18px 0 12px;
+}
+
+.tab {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  background: #e7ede3;
+  color: #244a35;
+  padding: 14px 8px;
+  border: 1px solid #dfe7db;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 750;
+  transition: .18s ease;
+}
+
+.tab:hover {
+  background: #dce9dc;
+}
+
+.tab.active {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+  box-shadow: 0 4px 12px #145b3b25;
+}
+
+/* Zakładka kupione */
+
+.bought-navigation {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0 20px;
+}
+
+.bought-tab {
+  width: 100%;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffdc8c, #f4bd4d);
+  border: 1px solid #edc05e;
+  color: #68460c;
+  font-size: 21px;
+  font-weight: 850;
+  box-shadow: 0 5px 13px #d69c3225;
+}
+
+.bought-tab:hover {
+  background: linear-gradient(135deg, #ffe5a7, #f6c65f);
+}
+
+.bought-tab.active {
+  background: #e8a92f;
+  color: #49300b;
+}
+
+.bought-tab span {
+  min-width: 27px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: #fff8e5;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Nagłówek listy */
+
+.list-card {
+  padding: 23px;
+}
+
+.list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #edf0eb;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .16em;
+  color: #82927f;
+  margin-bottom: 5px;
+}
+
+.list-heading h2 {
+  font-size: 28px;
+}
+
+.list-heading p {
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+.gift-count {
+  padding: 8px 12px;
+  border-radius: 30px;
+  background: #edf4eb;
+  color: #315d3d;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* Dodawanie prezentów */
+
+.add-form {
+  margin: 17px 0 8px;
+}
+
+label {
+  display: block;
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 9px;
+  color: #263d2e;
+}
+
+.add-row {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  border: 1.5px solid #d8e1d7;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 15px;
+  background: #fff;
+  outline: none;
+  color: #20352a;
+}
+
+input:focus {
+  border-color: #628b6a;
+  box-shadow: 0 0 0 3px #628b6a1c;
+}
+
+button {
+  border: 0;
+  border-radius: 13px;
+  padding: 12px 17px;
+  font: inherit;
+  font-weight: 750;
+  background: var(--green);
+  color: white;
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+button:hover {
+  filter: brightness(1.06);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.add-row button {
+  min-width: 105px;
+  font-size: 15px;
+}
+
+/* Komunikaty */
+
+.status {
+  min-height: 15px;
+  color: var(--red);
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+/* Lista prezentów */
+
+.products {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 2px;
+  border-bottom: 1px solid #edf0eb;
+}
+
+.product:last-child {
+  border-bottom: 0;
+}
+
+.product-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-name {
+  font-weight: 700;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.product-author {
+  font-size: 12px;
+  color: #859087;
+  margin-top: 4px;
+}
+
+.product-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.icon-button {
+  min-width: 39px;
+  width: 39px;
+  height: 39px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: #e9efe5;
+  color: #28513b;
+  font-size: 17px;
+  border-radius: 12px;
+}
+
+.icon-button.delete {
+  background: #fff0ed;
+  color: #b83232;
+}
+
+.check-button {
+  width: 29px;
+  height: 29px;
+  border: 2px solid #bdc9bd;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #fff;
+  padding: 0;
+  flex: none;
+}
+
+.check-button.checked {
+  background: #36734b;
+  border-color: #36734b;
+}
+
+/* Pusta lista */
+
+.empty {
+  padding: 42px 10px 35px;
+  text-align: center;
+  color: #7a867b;
+}
+
+.empty-icon {
+  margin: 0 auto 12px;
+  width: 55px;
+  height: 55px;
+  border-radius: 18px;
+  background: #edf3eb;
+  color: #3d7048;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+}
+
+.empty strong {
+  display: block;
+  color: #315d3d;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.empty span {
+  font-size: 13px;
+}
+
+/* Stopka */
+
+.footnote {
+  text-align: center;
+  font-size: 13px;
+  color: #788477;
+  margin: 20px 0;
+}
+
+/* Powiadomienia */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translate(-50%, 20px);
+  background: #243c2d;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: .2s;
+  max-width: calc(100% - 30px);
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Telefony */
+
+@media (max-width: 650px) {
+  body {
+    padding: 0 10px 25px;
+  }
+
+  .top {
+    min-height: 180px;
+    padding: 35px 12px 25px;
+    margin-bottom: 15px;
+  }
+
+  .logo {
+    left: 8px;
+    top: 10px;
+    transform: none;
+    width: 48px;
+    height: 48px;
+    font-size: 38px;
+  }
+
+  .heading {
+    padding-top: 22px;
+  }
+
+  .heading span {
+    font-size: 9px;
+  }
+
+  .heading h1 {
+    font-size: clamp(27px, 7vw, 38px);
+  }
+
+  .heading p {
+    font-size: 12px;
+  }
+
+  .connection {
+    top: 12px;
+    right: 10px;
+    font-size: 10px;
+    padding: 6px 9px;
+  }
+
+  .tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin: 12px 0;
+  }
+
+  .tab {
+    padding: 12px 4px;
+    font-size: 12px;
+    border-radius: 13px;
+  }
+
+  .bought-tab {
+    min-height: 58px;
+    font-size: 18px;
+  }
+
+  .list-card {
+    padding: 16px;
+  }
+
+  .list-heading h2 {
+    font-size: 23px;
+  }
+
+  .list-heading p {
+    font-size: 11px;
+  }
+
+  .gift-count {
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+
+  .add-row {
+    flex-direction: column;
+  }
+
+  .add-row button {
+    width: 100%;
+  }
+
+  .product {
+    gap: 8px;
+    padding: 13px 0;
+  }
+
+  .product-name {
+    font-size: 14px;
+  }
+
+  .product-actions {
+    gap: 5px;
+  }
+
+  .icon-button {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+  }
+}
