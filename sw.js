@@ -1,5 +1,4 @@
-
-const CACHE = "lista-mikolaja-v1";
+const CACHE = "lista-swiateczna-v1";
 
 const FILES = [
   "./",
