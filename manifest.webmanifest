@@ -1,12 +1,11 @@
-
 {
-  "name": "Lista Świętego Mikołaja",
-  "short_name": "Lista Mikołaja",
+  "name": "Lista Świąteczna",
+  "short_name": "Lista Świąteczna",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#fbf7ed",
   "theme_color": "#174b35",
-  "description": "Rodzinna lista prezentów i świątecznych życzeń.",
+  "description": "Wspólna rodzinna lista świątecznych prezentów.",
   "icons": [
     {
       "src": "./icon.svg",
