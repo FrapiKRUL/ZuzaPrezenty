@@ -1,22 +1,17 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-// WAŻNE: wpisz tutaj swoje dotychczasowe dane Supabase.
-// Skopiuj je z app.js aplikacji Rodzinne Zakupy.
+// Wpisz te same dane Supabase co w poprzednich aplikacjach.
 const SUPABASE_URL = "https://stthzulxvinhhogfgmwo.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_qhdCEaArdcaaPNyxM84F9g_WRBrnHtB";
 
 const PEOPLE = [
-  "Tata",
-  "Mama",
-  "Kacper",
   "Piotr",
   "Zuza",
-  "Mikusa",
-  "Kuba",
-  "Mateusz",
-  "Miłosz",
-  "Gustaw"
+  "Jeremiasz",
+  "Mama",
+  "Tata",
+  "Amela"
 ];
 
 const $ = selector => document.querySelector(selector);
@@ -34,7 +29,7 @@ const boughtTab = $("#boughtTab");
 
 let db = null;
 let gifts = [];
-let selectedPerson = "Tata";
+let selectedPerson = "Piotr";
 let channel = null;
 let toastTimer = null;
 let isRefreshing = false;
@@ -65,12 +60,10 @@ function setConnection(label, online = false) {
   connectionEl.classList.toggle("online", online);
 }
 
-// Sprawdzenie, czy oglądamy wspólną listę kupionych.
 function isBoughtView() {
   return selectedPerson === "Kupione";
 }
 
-// Pobieranie prezentów widocznych w aktualnej zakładce.
 function getVisibleGifts() {
   if (isBoughtView()) {
     return gifts.filter(gift => gift.purchased);
@@ -81,20 +74,20 @@ function getVisibleGifts() {
   );
 }
 
-// Rysowanie zakładek osób.
 function renderTabs() {
   personTabs.querySelectorAll(".tab").forEach(button => {
-    const active = button.dataset.person === selectedPerson;
-    button.classList.toggle("active", active);
+    button.classList.toggle(
+      "active",
+      button.dataset.person === selectedPerson
+    );
   });
 
   boughtTab.classList.toggle("active", isBoughtView());
 
-  const boughtCount = gifts.filter(gift => gift.purchased).length;
-  $("#boughtCount").textContent = boughtCount;
+  $("#boughtCount").textContent =
+    gifts.filter(gift => gift.purchased).length;
 }
 
-// Wyświetlanie listy.
 function render() {
   renderTabs();
 
@@ -109,21 +102,16 @@ function render() {
     ? "Prezenty już kupione — dla kogo są przeznaczone"
     : `Prezenty, które ${selectedPerson} chciał(a)by otrzymać`;
 
-  // Formularz dodawania jest widoczny tylko na listach osób.
   addForm.hidden = boughtView;
 
-  // Licznik.
   $("#giftCount").textContent =
     `${visible.length} ${visible.length === 1 ? "prezent" : "prezentów"}`;
 
-  // Liczba prezentów w zakładce Kupione.
   $("#boughtCount").textContent =
     gifts.filter(gift => gift.purchased).length;
 
-  // Wyświetlanie prezentów.
   giftsEl.innerHTML = visible.map(gift => `
     <li class="product" data-id="${escapeText(gift.id)}">
-
       <div class="product-main">
         <div class="product-name">
           ${escapeText(gift.name)}
@@ -139,7 +127,6 @@ function render() {
       </div>
 
       <div class="product-actions">
-
         ${
           boughtView
             ? `<button
@@ -162,12 +149,10 @@ function render() {
           title="Usuń prezent"
           aria-label="Usuń prezent"
         >×</button>
-
       </div>
     </li>
   `).join("");
 
-  // Pusta lista.
   emptyEl.hidden = visible.length !== 0;
 
   const emptyTitle = emptyEl.querySelector("strong");
@@ -182,7 +167,6 @@ function render() {
   }
 }
 
-// Pobieranie danych z Supabase.
 async function refreshGifts() {
   if (!db || isRefreshing || !navigator.onLine) return;
 
@@ -190,16 +174,14 @@ async function refreshGifts() {
 
   try {
     const { data, error } = await db
-      .from("christmas_gifts")
+      .from("christmas_list")
       .select("id,name,recipient,purchased,created_at")
       .order("created_at", { ascending: true });
 
     if (error) throw error;
 
     gifts = data || [];
-
     render();
-
     statusEl.textContent = "";
 
   } catch (error) {
@@ -210,10 +192,9 @@ async function refreshGifts() {
   }
 }
 
-// Dodawanie prezentu do listy wybranej osoby.
 async function addGift(name) {
   const { error } = await db
-    .from("christmas_gifts")
+    .from("christmas_list")
     .insert({
       name,
       recipient: selectedPerson,
@@ -230,14 +211,12 @@ async function addGift(name) {
   giftInput.focus();
 
   showToast("Dodano prezent! 🎁");
-
   await refreshGifts();
 }
 
-// Oznaczanie prezentu jako kupiony lub przywracanie.
 async function updateGift(id, purchased) {
   const { error } = await db
-    .from("christmas_gifts")
+    .from("christmas_list")
     .update({ purchased })
     .eq("id", id);
 
@@ -250,7 +229,6 @@ async function updateGift(id, purchased) {
   await refreshGifts();
 }
 
-// Usuwanie pojedynczego prezentu.
 async function deleteGift(id) {
   const gift = gifts.find(item => String(item.id) === String(id));
 
@@ -263,7 +241,7 @@ async function deleteGift(id) {
   if (!confirmed) return;
 
   const { error } = await db
-    .from("christmas_gifts")
+    .from("christmas_list")
     .delete()
     .eq("id", id);
 
@@ -277,29 +255,22 @@ async function deleteGift(id) {
   await refreshGifts();
 }
 
-// Wybór osoby.
 personTabs.addEventListener("click", event => {
   const button = event.target.closest("button[data-person]");
 
-  if (!button) return;
+  if (!button || !PEOPLE.includes(button.dataset.person)) return;
 
   selectedPerson = button.dataset.person;
-
   statusEl.textContent = "";
-
   render();
 });
 
-// Wybór wspólnej listy kupionych.
 boughtTab.addEventListener("click", () => {
   selectedPerson = "Kupione";
-
   statusEl.textContent = "";
-
   render();
 });
 
-// Dodawanie prezentu.
 addForm.addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -312,7 +283,6 @@ addForm.addEventListener("submit", async event => {
   await addGift(name);
 });
 
-// Obsługa przycisków przy prezentach.
 giftsEl.addEventListener("click", async event => {
   const button = event.target.closest("button[data-action]");
 
@@ -332,35 +302,36 @@ giftsEl.addEventListener("click", async event => {
 
   button.disabled = true;
 
-  if (action === "buy") {
-    await updateGift(gift.id, true);
-  }
+  try {
+    if (action === "buy") {
+      await updateGift(gift.id, true);
+    }
 
-  if (action === "restore") {
-    await updateGift(gift.id, false);
-  }
+    if (action === "restore") {
+      await updateGift(gift.id, false);
+    }
 
-  if (action === "delete") {
-    await deleteGift(gift.id);
+    if (action === "delete") {
+      await deleteGift(gift.id);
+    }
+  } finally {
+    button.disabled = false;
   }
-
-  button.disabled = false;
 });
 
-// Aktualizacje na żywo na wszystkich urządzeniach.
 function subscribe() {
   if (channel) {
     db.removeChannel(channel);
   }
 
   channel = db
-    .channel("christmas-gifts-live")
+    .channel("christmas-list-live")
     .on(
       "postgres_changes",
       {
         event: "*",
         schema: "public",
-        table: "christmas_gifts"
+        table: "christmas_list"
       },
       () => refreshGifts()
     )
@@ -372,7 +343,6 @@ function subscribe() {
     });
 }
 
-// Uruchomienie aplikacji.
 if (
   !SUPABASE_URL.startsWith("https://") ||
   !SUPABASE_ANON_KEY ||
@@ -398,7 +368,6 @@ if (
   });
 }
 
-// Rejestracja aplikacji PWA.
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker
