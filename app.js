@@ -12,6 +12,7 @@ const PEOPLE = [
   "Mama",
   "Tata",
   "Amela"
+  "Kamil"
 ];
 
 const $ = selector => document.querySelector(selector);
