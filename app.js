@@ -11,7 +11,7 @@ const PEOPLE = [
   "Jeremiasz",
   "Mama",
   "Tata",
-  "Amela"
+  "Amela",
   "Kamil"
 ];
 
